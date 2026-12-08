@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b7dmwvslkbd5o"]
+
+[ext_resource type="Script" uid="uid://c3737eo4bfpoc" path="res://player.gd" id="1_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://bfkvr0foa601c" path="res://pixil-frame-0.png" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://coukiaqeiho83" path="res://pixil-frame-0 (1).png" id="2_i3pqv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iol2q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_onrkg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_onrkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qomg0"]
+size = Vector2(16, 35)
+
+[node name="Player" type="CharacterBody2D" unique_id=1670478034]
+scale = Vector2(4, 4)
+script = ExtResource("1_i3pqv")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1190735985]
+position = Vector2(1.1920929e-06, 0)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_iol2q")
+animation = &"jump"
+frame_progress = 0.304114
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=202434176]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_qomg0")
