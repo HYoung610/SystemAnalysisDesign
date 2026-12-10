@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bec0ie0vv0ml6"]
 
+[ext_resource type="Script" uid="uid://dgch8kdaudd5h" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b7dmwvslkbd5o" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cf3rro0js71f2" path="res://coin.tscn" id="2_0xm2m"]
 
@@ -7,6 +8,7 @@
 size = Vector2(200, 100)
 
 [node name="Main" type="Node2D" unique_id=755065310]
+script = ExtResource("1_h2yge")
 
 [node name="Platform1" type="StaticBody2D" parent="." unique_id=764382564]
 position = Vector2(200, 600)
@@ -25,11 +27,20 @@ color = Color(1, 0.8235294, 0.44313726, 1)
 [node name="Player" parent="." unique_id=992367194 instance=ExtResource("1_ig7tw")]
 position = Vector2(60, 0)
 
-[node name="Coin" parent="." unique_id=1803501994 instance=ExtResource("2_0xm2m")]
+[node name="Coin" parent="." unique_id=1803501994 groups=["coins"] instance=ExtResource("2_0xm2m")]
 position = Vector2(127, 219)
 
-[node name="Coin2" parent="." unique_id=5292989 instance=ExtResource("2_0xm2m")]
+[node name="Coin2" parent="." unique_id=5292989 groups=["coins"] instance=ExtResource("2_0xm2m")]
 position = Vector2(222, 218)
 
-[node name="Coin3" parent="." unique_id=2144137711 instance=ExtResource("2_0xm2m")]
+[node name="Coin3" parent="." unique_id=2144137711 groups=["coins"] instance=ExtResource("2_0xm2m")]
 position = Vector2(306, 216)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1810727220]
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=791106470]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 81.0
+offset_bottom = 43.0
+text = "Score: 0"

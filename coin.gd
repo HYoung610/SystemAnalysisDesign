@@ -1,5 +1,7 @@
 extends Area2D
 
+signal coin_collected
+
 func _ready():
 	var coin_shape = Polygon2D.new()
 	var points = PackedVector2Array()
@@ -16,5 +18,5 @@ func _ready():
 
 func _on_body_entered(body):
 	if body is CharacterBody2D:
-		print("Coin collected!")
+		coin_collected.emit()
 		queue_free()
