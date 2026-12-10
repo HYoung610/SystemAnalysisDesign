@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bec0ie0vv0ml6"]
 
 [ext_resource type="PackedScene" uid="uid://b7dmwvslkbd5o" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cf3rro0js71f2" path="res://coin.tscn" id="2_0xm2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(200, 100)
@@ -23,3 +24,12 @@ color = Color(1, 0.8235294, 0.44313726, 1)
 
 [node name="Player" parent="." unique_id=992367194 instance=ExtResource("1_ig7tw")]
 position = Vector2(60, 0)
+
+[node name="Coin" parent="." unique_id=1803501994 instance=ExtResource("2_0xm2m")]
+position = Vector2(127, 219)
+
+[node name="Coin2" parent="." unique_id=5292989 instance=ExtResource("2_0xm2m")]
+position = Vector2(222, 218)
+
+[node name="Coin3" parent="." unique_id=2144137711 instance=ExtResource("2_0xm2m")]
+position = Vector2(306, 216)
