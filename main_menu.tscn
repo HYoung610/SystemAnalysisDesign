@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://dss5sigim05gt"]
+
+[ext_resource type="Texture2D" uid="uid://jiog8g480p14" path="res://Geo Jump_ City to Canyon.png" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://xcm0ovav8ciy" path="res://main_menu.gd" id="1_7vrkn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.4299186, 0.99237937, 0.017372506, 1)
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+bg_color = Color(0.15594886, 0.6155507, 1, 0.924)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.7887718, 0.09579874, 0.21576798, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_06t4h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dy7ct"]
+bg_color = Color(0.1472052, 0.17092055, 0.587275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0k4wn"]
+bg_color = Color(0.51584375, 0.76675236, 0.9822071, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qtwp"]
+bg_color = Color(0.5137255, 0.7647059, 0.98039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qe12f"]
+bg_color = Color(0.5137255, 0.7647059, 0.98039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlkkf"]
+bg_color = Color(0.5137255, 0.7647059, 0.98039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glbon"]
+bg_color = Color(0.3254902, 0.5529412, 0.9411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
+bg_color = Color(0.5137255, 0.7647059, 0.98039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
+bg_color = Color(0.5137255, 0.7647059, 0.98039216, 1)
+
+[node name="MainMenu" type="Control" unique_id=688163353]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7vrkn")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=712980437]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -22.0
+offset_right = 1130.0
+offset_bottom = 626.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_06t4h")
+expand_mode = 1
+
+[node name="MenuButtons" type="VBoxContainer" parent="." unique_id=1988300510]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 388.0
+offset_top = 316.0
+offset_right = 792.0
+offset_bottom = 528.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="NewGameButton" type="Button" parent="MenuButtons" unique_id=328803815]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_1bvp3")
+text = "New Game"
+
+[node name="SettingButton2" type="Button" parent="MenuButtons" unique_id=1191875935]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "Setting"
+
+[node name="QuitButton" type="Button" parent="MenuButtons" unique_id=1598088900]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06743757, 0.06743782, 0.06743764, 1)
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_7mycd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_06t4h")
+text = "Quit"
+
+[node name="SettingsPanel" type="PanelContainer" parent="." unique_id=7011145]
+visible = false
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 408.0
+offset_top = 316.0
+offset_right = 868.0
+offset_bottom = 676.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy7ct")
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsPanel" unique_id=381765508]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="SettingTitle" type="Label" parent="SettingsPanel/SettingsVBox" unique_id=221156793]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12591085, 0.12591085, 0.12591082, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_0k4wn")
+text = "Setting"
+
+[node name="MusicLabel" type="Label" parent="SettingsPanel/SettingsVBox" unique_id=30823939]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.026721504, 0.026721502, 0.026721498, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_8qtwp")
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/SettingsVBox" unique_id=1996476305]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_qe12f")
+value = 100.0
+
+[node name="SoundLabel" type="Label" parent="SettingsPanel/SettingsVBox" unique_id=1803163489]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_nlkkf")
+text = "Sound Effects Volume"
+
+[node name="SoundSlider" type="HSlider" parent="SettingsPanel/SettingsVBox" unique_id=1016370383]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_glbon")
+value = 100.0
+
+[node name="FullscreenButton" type="CheckButton" parent="SettingsPanel/SettingsVBox" unique_id=346133996]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_jix8l")
+text = "Full Screen"
+
+[node name="BackButton" type="Button" parent="SettingsPanel/SettingsVBox" unique_id=424508426]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+text = "Back"
