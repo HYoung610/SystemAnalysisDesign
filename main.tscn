@@ -6,9 +6,16 @@
 [ext_resource type="Script" uid="uid://cmgf6xdrsiy5s" path="res://pause_menu.gd" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://bjp8nidhxsxiy" path="res://Audio/u_vdwj1c20kz-coin-collision-sound-342335.mp3" id="5_lquwl"]
 [ext_resource type="AudioStream" uid="uid://davwaqpk33b4y" path="res://Audio/kaazoom-embers-on-the-flagstone-30-sec-edit-medieval-tavern-rpg-game-music-616108.mp3" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://2e2k4qv064yc" path="res://rock.tscn" id="7_5vw27"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(200, 100)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+bg_color = Color(0.7529412, 0.5686275, 0.23529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qomg0"]
+bg_color = Color(0.7529412, 0.5686275, 0.23529412, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glbon"]
 bg_color = Color(0.026721502, 0.026721502, 0.026721483, 1)
@@ -51,6 +58,7 @@ position = Vector2(306, 216)
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1810727220]
 
 [node name="ScoreLabel" type="Label" parent="HUD" unique_id=791106470]
+visible = false
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 81.0
@@ -68,6 +76,63 @@ grow_horizontal = 0
 theme_override_colors/font_color = Color(0.9826322, 0.97975546, 0.9788063, 1)
 theme_override_font_sizes/font_size = 24
 text = "PAUSE"
+
+[node name="GameOver" type="Control" parent="HUD" unique_id=1597413349]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/GameOver" unique_id=2001715929]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/GameOver" unique_id=1068638113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/GameOver/CenterContainer" unique_id=556367610]
+layout_mode = 2
+
+[node name="GameOver" type="Label" parent="HUD/GameOver/CenterContainer/VBoxContainer" unique_id=303768454]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinsCollected" type="Label" parent="HUD/GameOver/CenterContainer/VBoxContainer" unique_id=1372701719]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.50980395, 1, 1)
+text = "Coins Collected: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Restart" type="Button" parent="HUD/GameOver/CenterContainer/VBoxContainer" unique_id=786679617]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_272bh")
+text = "PLAY AGAIN"
+icon_alignment = 1
+
+[node name="MainMenu" type="Button" parent="HUD/GameOver/CenterContainer/VBoxContainer" unique_id=1554793852]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_qomg0")
+text = "MAIN MENU"
+icon_alignment = 1
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1540361311]
 script = ExtResource("4_1bvp3")
@@ -128,3 +193,10 @@ stream = ExtResource("6_7mycd")
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[node name="Rock" parent="." unique_id=1743403407 instance=ExtResource("7_5vw27")]
+position = Vector2(200, 470)
+scale = Vector2(2, 2)
+
+[connection signal="pressed" from="HUD/GameOver/CenterContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="HUD/GameOver/CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

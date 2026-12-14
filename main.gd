@@ -1,4 +1,3 @@
-
 extends Node2D
 
 var score = 0
@@ -8,8 +7,21 @@ var score = 0
 func _ready():
 	for coin in get_tree().get_nodes_in_group("coins"):
 		coin.coin_collected.connect(_on_coin_collected)
-
+	$Player.game_over.connect(_on_player_game_over)
+	
 func _on_coin_collected():
 	score += 1
 	score_label.text = "Score: " + str(score)
 	$CoinSound.play()
+
+func _on_player_game_over():
+	$HUD/GameOver/CenterContainer/VBoxContainer/CoinsCollected.text = "Coins Collected: " + str(score)
+	$HUD/GameOver.show()
+	
+
+func _on_restart_pressed() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_main_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://main_menu.tscn")

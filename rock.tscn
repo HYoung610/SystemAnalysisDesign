@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://2e2k4qv064yc"]
+
+[ext_resource type="Script" uid="uid://bqwxfqlemwvbx" path="res://rock.gd" id="1_68h2w"]
+[ext_resource type="Texture2D" uid="uid://0prsawlycwd8" path="res://pixil-frame-0 (2).png" id="1_o0qsl"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_kek77"]
+points = PackedVector2Array(-19, 0, -5, -15.5, 0, -15.5, 5.5, -15.5, 17.5, 0, 21, 14, -20, 14)
+
+[node name="Rock" type="Area2D" unique_id=1743403407]
+script = ExtResource("1_68h2w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=470308529]
+shape = SubResource("ConvexPolygonShape2D_kek77")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1490746592]
+texture_filter = 1
+position = Vector2(-7, 82)
+scale = Vector2(1.855, 2.5)
+texture = ExtResource("1_o0qsl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
