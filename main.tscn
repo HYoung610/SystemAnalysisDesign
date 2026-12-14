@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://b7dmwvslkbd5o" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cf3rro0js71f2" path="res://coin.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://cmgf6xdrsiy5s" path="res://pause_menu.gd" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://bjp8nidhxsxiy" path="res://Audio/u_vdwj1c20kz-coin-collision-sound-342335.mp3" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://davwaqpk33b4y" path="res://Audio/kaazoom-embers-on-the-flagstone-30-sec-edit-medieval-tavern-rpg-game-music-616108.mp3" id="6_7mycd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(200, 100)
@@ -116,3 +118,13 @@ theme_override_colors/font_color = Color(0.7254902, 0.6901961, 0.99215686, 1)
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_7vrkn")
 text = "Quit"
+
+[node name="CoinSound" type="AudioStreamPlayer2D" parent="." unique_id=1193672637]
+stream = ExtResource("5_lquwl")
+bus = &"SFX"
+
+[node name="InGameMusic" type="AudioStreamPlayer2D" parent="." unique_id=492723254]
+stream = ExtResource("6_7mycd")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

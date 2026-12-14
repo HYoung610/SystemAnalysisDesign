@@ -12,3 +12,4 @@ func _ready():
 func _on_coin_collected():
 	score += 1
 	score_label.text = "Score: " + str(score)
+	$CoinSound.play()

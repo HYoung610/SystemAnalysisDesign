@@ -2,6 +2,8 @@ extends Area2D
 
 signal coin_collected
 
+@onready var coin_sound = $CoinSound
+
 func _ready():
 	var coin_shape = Polygon2D.new()
 	var points = PackedVector2Array()
@@ -18,5 +20,7 @@ func _ready():
 
 func _on_body_entered(body):
 	if body is CharacterBody2D:
+		monitoring = false
 		coin_collected.emit()
 		queue_free()
+		

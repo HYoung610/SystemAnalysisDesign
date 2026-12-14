@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c3737eo4bfpoc" path="res://player.gd" id="1_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://bfkvr0foa601c" path="res://pixil-frame-0.png" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://coukiaqeiho83" path="res://pixil-frame-0 (1).png" id="2_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://mbqwbyl11srs" path="res://Audio/freesound_community-cartoon-jump-6462.mp3" id="4_hqtel"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_iol2q"]
 animations = [{
@@ -52,3 +53,7 @@ frame_progress = 0.304114
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=202434176]
 position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_qomg0")
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1896112560]
+stream = ExtResource("4_hqtel")
+bus = &"SFX"
