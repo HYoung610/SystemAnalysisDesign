@@ -15,6 +15,9 @@ func _on_coin_collected():
 	$CoinSound.play()
 
 func _on_player_game_over():
+	var game_over_screen = $HUD/GameOver
+	game_over_screen.show()
+	game_over_screen.move_to_front()
 	$HUD/GameOver/CenterContainer/VBoxContainer/CoinsCollected.text = "Coins Collected: " + str(score)
 	$HUD/GameOver.show()
 	
