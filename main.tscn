@@ -7,15 +7,23 @@
 [ext_resource type="AudioStream" uid="uid://bjp8nidhxsxiy" path="res://Audio/u_vdwj1c20kz-coin-collision-sound-342335.mp3" id="5_lquwl"]
 [ext_resource type="AudioStream" uid="uid://davwaqpk33b4y" path="res://Audio/kaazoom-embers-on-the-flagstone-30-sec-edit-medieval-tavern-rpg-game-music-616108.mp3" id="6_7mycd"]
 [ext_resource type="PackedScene" uid="uid://2e2k4qv064yc" path="res://rock.tscn" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bflu4ttysl11b" path="res://desert_background.png" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://d4ku0k6vcq1gd" path="res://pixil-frame-0 (4).png" id="9_kek77"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(521.75, 100)
+size = Vector2(520.875, 300)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
-bg_color = Color(0.7529412, 0.5686275, 0.23529412, 1)
+bg_color = Color(0.7529412, 0.5686275, 0.21960784, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qomg0"]
 bg_color = Color(0.7529412, 0.5686275, 0.23529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gyhbe"]
+bg_color = Color(0.7529412, 0.5686275, 0.21960784, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iol2q"]
+bg_color = Color(0.7529412, 0.5686275, 0.21960784, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glbon"]
 bg_color = Color(0.026721502, 0.026721502, 0.026721483, 1)
@@ -26,6 +34,9 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vrkn"]
 bg_color = Color(0, 0, 0, 0.9480001)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qomg0"]
+size = Vector2(20, 25.199997)
+
 [node name="Main" type="Node2D" unique_id=755065310]
 script = ExtResource("1_h2yge")
 
@@ -34,14 +45,14 @@ position = Vector2(200, 600)
 scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=616840895]
-position = Vector2(133.625, 0)
+position = Vector2(148.5, 99.5)
 shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="ColorRect" type="ColorRect" parent="Platform1" unique_id=1679832354]
-offset_left = -126.0
-offset_top = -50.0
-offset_right = 409.0
-offset_bottom = 50.0
+offset_left = -112.5
+offset_top = -51.0
+offset_right = 410.0
+offset_bottom = 404.5
 color = Color(1, 0.8235294, 0.44313726, 1)
 
 [node name="Player" parent="." unique_id=992367194 instance=ExtResource("1_ig7tw")]
@@ -133,7 +144,7 @@ vertical_alignment = 1
 
 [node name="CoinsCollected" type="Label" parent="HUD/GameOver/CenterContainer/VBoxContainer" unique_id=1372701719]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.50980395, 1, 1)
+theme_override_colors/font_color = Color(1, 0.45490196, 1, 1)
 text = "Coins Collected: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -150,6 +161,64 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_qomg0")
 text = "MAIN MENU"
+icon_alignment = 1
+
+[node name="LevelComplete" type="Control" parent="HUD" unique_id=1269401808]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/LevelComplete" unique_id=1883935001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75686276)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/LevelComplete" unique_id=5406693]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/LevelComplete/CenterContainer" unique_id=1820788307]
+layout_mode = 2
+
+[node name="Complete" type="Label" parent="HUD/LevelComplete/CenterContainer/VBoxContainer" unique_id=391367365]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.78431374, 0.37254903, 1)
+theme_override_font_sizes/font_size = 36
+text = "LEVEL COMPLETE!"
+horizontal_alignment = 1
+
+[node name="Coins" type="Label" parent="HUD/LevelComplete/CenterContainer/VBoxContainer" unique_id=382868264]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45490196, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Coins Collected: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="Button" parent="HUD/LevelComplete/CenterContainer/VBoxContainer" unique_id=367364250]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_gyhbe")
+text = "Main Menu"
+icon_alignment = 1
+
+[node name="Restart" type="Button" parent="HUD/LevelComplete/CenterContainer/VBoxContainer" unique_id=68757428]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_iol2q")
+text = "Restart Level"
 icon_alignment = 1
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1540361311]
@@ -222,14 +291,14 @@ position = Vector2(200, 600)
 scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=283367310]
-position = Vector2(714.25, -40)
+position = Vector2(714.5, 60)
 shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="ColorRect" type="ColorRect" parent="Platform2" unique_id=1961998692]
 offset_left = 454.5
 offset_top = -90.0
 offset_right = 974.5
-offset_bottom = 10.0
+offset_bottom = 372.5
 color = Color(1, 0.8235294, 0.44313726, 1)
 
 [node name="Platform3" type="StaticBody2D" parent="." unique_id=1806292540]
@@ -237,14 +306,29 @@ position = Vector2(200, 600)
 scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3" unique_id=127993204]
-position = Vector2(1268.5, -94.5)
+position = Vector2(1271, 9.5)
 shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="ColorRect" type="ColorRect" parent="Platform3" unique_id=442162660]
-offset_left = 1009.0
-offset_top = -143.5
-offset_right = 1526.5
-offset_bottom = -43.5
+offset_left = 1012.5
+offset_top = -141.0
+offset_right = 1530.0
+offset_bottom = 418.5
+color = Color(1, 0.8235294, 0.44313726, 1)
+
+[node name="Platform4" type="StaticBody2D" parent="." unique_id=1449960323]
+position = Vector2(200, 600)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform4" unique_id=110504477]
+position = Vector2(1834, 159.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="Platform4" unique_id=1282993888]
+offset_left = 1574.5
+offset_top = 10.0
+offset_right = 2092.0
+offset_bottom = 569.5
 color = Color(1, 0.8235294, 0.44313726, 1)
 
 [node name="Rock2" parent="." unique_id=2109296783 instance=ExtResource("7_5vw27")]
@@ -271,5 +355,53 @@ scale = Vector2(2, 2)
 position = Vector2(2593, 285)
 scale = Vector2(2, 2)
 
+[node name="Rock8" parent="." unique_id=1857047769 instance=ExtResource("7_5vw27")]
+position = Vector2(3512, 592)
+scale = Vector2(2, 2)
+
+[node name="Rock9" parent="." unique_id=548010083 instance=ExtResource("7_5vw27")]
+position = Vector2(3787, 589)
+scale = Vector2(2, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1436543077]
+layer = -10
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=443765485]
+z_index = -10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=184938572]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_5vw27")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FinishFlag" type="Area2D" parent="." unique_id=1340824643]
+
+[node name="Sprite2D" type="Sprite2D" parent="FinishFlag" unique_id=602390625]
+texture_filter = 1
+position = Vector2(4200, 645)
+scale = Vector2(5, 5)
+texture = ExtResource("9_kek77")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishFlag" unique_id=286066735]
+position = Vector2(4216, 555)
+scale = Vector2(1, 5)
+shape = SubResource("RectangleShape2D_qomg0")
+
 [connection signal="pressed" from="HUD/GameOver/CenterContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="HUD/GameOver/CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="HUD/LevelComplete/CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="HUD/LevelComplete/CenterContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="body_entered" from="FinishFlag" to="." method="_on_finish_flag_body_entered"]

@@ -28,3 +28,11 @@ func _on_restart_pressed() -> void:
 
 func _on_main_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+
+func _on_finish_flag_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		$HUD/LevelComplete/CenterContainer/VBoxContainer/Coins.text = "Coins Collected:" + str(score)
+	$HUD/LevelComplete.show()
+	body.velocity = Vector2.ZERO
+	body.set_physics_process(false)
