@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bn3jputorilh6"]
+
+[ext_resource type="PackedScene" uid="uid://dy54i8fog07q4" path="res://desert_level.tscn" id="1_48rmr"]
+[ext_resource type="PackedScene" uid="uid://c4e3pgqggbso4" path="res://downtown_level.tscn" id="2_5k54k"]
+
+[node name="Levels" type="Node2D" unique_id=1407402383]
+
+[node name="DesertLevel" parent="." unique_id=1707374506 instance=ExtResource("1_48rmr")]
+
+[node name="DowntownLevel" parent="." unique_id=1850049121 instance=ExtResource("2_5k54k")]

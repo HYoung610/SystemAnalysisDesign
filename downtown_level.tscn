@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c4e3pgqggbso4"]
+
+[ext_resource type="Texture2D" uid="uid://c4dahl7m7ck2j" path="res://Pixel City Skyline with Geo Jump Billboard.png" id="1_uqbly"]
+[ext_resource type="PackedScene" uid="uid://cf3rro0js71f2" path="res://coin.tscn" id="2_xlo4f"]
+[ext_resource type="Texture2D" uid="uid://d4ku0k6vcq1gd" path="res://pixil-frame-0 (4).png" id="3_eh60u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxcd0"]
+size = Vector2(320, 410)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipga"]
+size = Vector2(310, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfgfn"]
+size = Vector2(20, 25.199997)
+
+[node name="DowntownLevel" type="Node2D" unique_id=1850049121]
+visible = false
+
+[node name="platform1" type="StaticBody2D" parent="." unique_id=694752020]
+position = Vector2(200, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platform1" unique_id=346619450]
+z_index = 2
+position = Vector2(396, 106)
+shape = SubResource("RectangleShape2D_sxcd0")
+debug_color = Color(0.9019608, 0.98039216, 1, 0.9764706)
+
+[node name="ColorRect" type="ColorRect" parent="platform1" unique_id=288094034]
+offset_left = 663.0
+offset_top = -93.0
+offset_right = 960.0
+offset_bottom = 302.0
+color = Color(1, 1, 1, 0.92800003)
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=920179793]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=289843038]
+position = Vector2(168, 708)
+shape = SubResource("RectangleShape2D_pipga")
+debug_color = Color(0.962128, 0.9920456, 1, 0.90800005)
+
+[node name="PlayerSpawn" type="Marker2D" parent="Platform2" unique_id=992382820]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1399301893]
+visible = false
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1682335870]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=893642714]
+z_index = -10
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 1164.0
+offset_bottom = 649.0
+texture = ExtResource("1_uqbly")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Coin" parent="." unique_id=1803501994 instance=ExtResource("2_xlo4f")]
+position = Vector2(246, 458)
+
+[node name="Coin2" parent="." unique_id=130955493 instance=ExtResource("2_xlo4f")]
+position = Vector2(156, 460)
+
+[node name="FinishFlag" type="Area2D" parent="." unique_id=728143142]
+
+[node name="Sprite2D" type="Sprite2D" parent="FinishFlag" unique_id=738486763]
+texture_filter = 1
+position = Vector2(4200, 645)
+scale = Vector2(5, 5)
+texture = ExtResource("3_eh60u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishFlag" unique_id=2037052166]
+position = Vector2(4216, 555)
+scale = Vector2(1, 5)
+shape = SubResource("RectangleShape2D_wfgfn")

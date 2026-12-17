@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://dy54i8fog07q4"]
+
+[ext_resource type="Texture2D" uid="uid://d4ku0k6vcq1gd" path="res://pixil-frame-0 (4).png" id="1_3q6d5"]
+[ext_resource type="PackedScene" uid="uid://2e2k4qv064yc" path="res://rock.tscn" id="2_0qanh"]
+[ext_resource type="Texture2D" uid="uid://bflu4ttysl11b" path="res://desert_background.png" id="3_f86i2"]
+[ext_resource type="PackedScene" uid="uid://cf3rro0js71f2" path="res://coin.tscn" id="4_f1moq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(520.875, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qomg0"]
+size = Vector2(20, 25.199997)
+
+[node name="DesertLevel" type="Node2D" unique_id=1707374506]
+
+[node name="Platform1" type="StaticBody2D" parent="." unique_id=1386827449]
+position = Vector2(200, 600)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=1748304794]
+position = Vector2(148.5, 99.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="Platform1" unique_id=1389710362]
+offset_left = -112.5
+offset_top = -51.0
+offset_right = 410.0
+offset_bottom = 404.5
+color = Color(1, 0.8235294, 0.44313726, 1)
+
+[node name="FinishFlag" type="Area2D" parent="." unique_id=266390912 groups=["finish_flag"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="FinishFlag" unique_id=1333928495]
+texture_filter = 1
+position = Vector2(4200, 645)
+scale = Vector2(5, 5)
+texture = ExtResource("1_3q6d5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishFlag" unique_id=1635672863]
+position = Vector2(4216, 555)
+scale = Vector2(1, 5)
+shape = SubResource("RectangleShape2D_qomg0")
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=1620581142]
+position = Vector2(200, 600)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=1202288435]
+position = Vector2(714.5, 60)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="Platform2" unique_id=607282792]
+offset_left = 454.5
+offset_top = -90.0
+offset_right = 974.5
+offset_bottom = 372.5
+color = Color(1, 0.8235294, 0.44313726, 1)
+
+[node name="Platform3" type="StaticBody2D" parent="." unique_id=1778031269]
+position = Vector2(200, 600)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3" unique_id=1381792140]
+position = Vector2(1271, 9.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="Platform3" unique_id=441856690]
+offset_left = 1012.5
+offset_top = -141.0
+offset_right = 1530.0
+offset_bottom = 418.5
+color = Color(1, 0.8235294, 0.44313726, 1)
+
+[node name="Platform4" type="StaticBody2D" parent="." unique_id=2095806695]
+position = Vector2(200, 600)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform4" unique_id=709009650]
+position = Vector2(1834, 159.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="Platform4" unique_id=679842160]
+offset_left = 1574.5
+offset_top = 10.0
+offset_right = 2092.0
+offset_bottom = 569.5
+color = Color(1, 0.8235294, 0.44313726, 1)
+
+[node name="Rock" parent="." unique_id=1743403407 instance=ExtResource("2_0qanh")]
+position = Vector2(200, 470)
+scale = Vector2(2, 2)
+
+[node name="Rock2" parent="." unique_id=2002260752 instance=ExtResource("2_0qanh")]
+position = Vector2(552, 470)
+scale = Vector2(2, 2)
+
+[node name="Rock3" parent="." unique_id=2077154621 instance=ExtResource("2_0qanh")]
+position = Vector2(665, 470)
+scale = Vector2(2, 2)
+
+[node name="Rock4" parent="." unique_id=1521508619 instance=ExtResource("2_0qanh")]
+position = Vector2(1372, 391)
+scale = Vector2(2, 2)
+
+[node name="Rock5" parent="." unique_id=1200708159 instance=ExtResource("2_0qanh")]
+position = Vector2(1637, 390)
+scale = Vector2(2, 2)
+
+[node name="Rock6" parent="." unique_id=32178250 instance=ExtResource("2_0qanh")]
+position = Vector2(1908, 391)
+scale = Vector2(2, 2)
+
+[node name="Rock7" parent="." unique_id=757656541 instance=ExtResource("2_0qanh")]
+position = Vector2(2593, 285)
+scale = Vector2(2, 2)
+
+[node name="Rock8" parent="." unique_id=1034992636 instance=ExtResource("2_0qanh")]
+position = Vector2(3512, 592)
+scale = Vector2(2, 2)
+
+[node name="Rock9" parent="." unique_id=1239614572 instance=ExtResource("2_0qanh")]
+position = Vector2(3787, 589)
+scale = Vector2(2, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1221634350]
+layer = -10
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1290365046]
+z_index = -10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=349825321]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_f86i2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Coin" parent="." unique_id=1803501994 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(166, 255)
+
+[node name="Coin2" parent="." unique_id=479299558 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(347, 307)
+
+[node name="Coin3" parent="." unique_id=1980918766 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(543, 238)
+
+[node name="Coin4" parent="." unique_id=67915238 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(1060, 252)
+
+[node name="Coin5" parent="." unique_id=1112843513 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(1377, 213)
+
+[node name="Coin6" parent="." unique_id=756439306 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(1639, 205)
+
+[node name="Coin7" parent="." unique_id=1828370876 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(1889, 207)
+
+[node name="Coin8" parent="." unique_id=1632412704 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(2277, 146)
+
+[node name="Coin9" parent="." unique_id=1792009087 groups=["coins"] instance=ExtResource("4_f1moq")]
+position = Vector2(2428, 230)
+
+[node name="Coin10" parent="." unique_id=681820142 instance=ExtResource("4_f1moq")]
+position = Vector2(852, 460)
+
+[node name="Coin11" parent="." unique_id=642155185 instance=ExtResource("4_f1moq")]
+position = Vector2(2859, 279)
+
+[node name="Coin12" parent="." unique_id=1404968691 instance=ExtResource("4_f1moq")]
+position = Vector2(3017, 279)
+
+[node name="Coin13" parent="." unique_id=2054957334 instance=ExtResource("4_f1moq")]
+position = Vector2(3953, 583)
+
+[node name="Coin14" parent="." unique_id=901712943 instance=ExtResource("4_f1moq")]
+position = Vector2(4051, 485)
