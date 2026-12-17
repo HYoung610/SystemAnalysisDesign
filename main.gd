@@ -49,7 +49,6 @@ func _ready():
 		print("ERROR: Background music is missing!")
 
 
-
 func load_level(path):
 
 	# Check if scene exists

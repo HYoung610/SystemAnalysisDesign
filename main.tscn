@@ -223,11 +223,11 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_7vrkn")
 text = "Quit"
 
-[node name="CoinSound" type="AudioStreamPlayer2D" parent="." unique_id=1193672637]
+[node name="CoinSound" type="AudioStreamPlayer" parent="." unique_id=878489271]
 stream = ExtResource("5_lquwl")
 max_polyphony = 4
 
-[node name="InGameMusic" type="AudioStreamPlayer2D" parent="." unique_id=492723254]
+[node name="InGameMusic" type="AudioStreamPlayer" parent="." unique_id=1822588027]
 stream = SubResource("AudioStreamMP3_7mycd")
 autoplay = true
 bus = &"Music"
