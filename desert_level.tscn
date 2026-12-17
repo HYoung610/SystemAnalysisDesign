@@ -173,17 +173,17 @@ position = Vector2(2277, 146)
 [node name="Coin9" parent="." unique_id=1792009087 groups=["coins"] instance=ExtResource("4_f1moq")]
 position = Vector2(2428, 230)
 
-[node name="Coin10" parent="." unique_id=681820142 instance=ExtResource("4_f1moq")]
+[node name="Coin10" parent="." unique_id=681820142 groups=["coins"] instance=ExtResource("4_f1moq")]
 position = Vector2(852, 460)
 
-[node name="Coin11" parent="." unique_id=642155185 instance=ExtResource("4_f1moq")]
+[node name="Coin11" parent="." unique_id=642155185 groups=["coins"] instance=ExtResource("4_f1moq")]
 position = Vector2(2859, 279)
 
-[node name="Coin12" parent="." unique_id=1404968691 instance=ExtResource("4_f1moq")]
+[node name="Coin12" parent="." unique_id=1404968691 groups=["coins"] instance=ExtResource("4_f1moq")]
 position = Vector2(3017, 279)
 
-[node name="Coin13" parent="." unique_id=2054957334 instance=ExtResource("4_f1moq")]
+[node name="Coin13" parent="." unique_id=2054957334 groups=["coins"] instance=ExtResource("4_f1moq")]
 position = Vector2(3953, 583)
 
-[node name="Coin14" parent="." unique_id=901712943 instance=ExtResource("4_f1moq")]
+[node name="Coin14" parent="." unique_id=901712943 groups=["coins"] instance=ExtResource("4_f1moq")]
 position = Vector2(4051, 485)

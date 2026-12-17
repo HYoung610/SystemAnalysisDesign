@@ -4,7 +4,8 @@ var score = 0
 
 @onready var score_label = $HUD/ScoreLabel
 @onready var levels = $Levels
-
+@onready var music = $InGameMusic
+@onready var coin_sound = $CoinSound
 
 func _ready():
 
@@ -36,6 +37,17 @@ func _ready():
 	# Connect player game over
 	if not $Player.game_over.is_connected(_on_player_game_over):
 		$Player.game_over.connect(_on_player_game_over)
+	# Start background music
+	# Start background music
+# Start background music
+
+	# Start background music
+	if music.stream:
+		music.play()
+		print("Background music started!")
+	else:
+		print("ERROR: Background music is missing!")
+
 
 
 func load_level(path):
@@ -79,7 +91,7 @@ func load_level(path):
 		if coin.has_signal("coin_collected"):
 			if not coin.coin_collected.is_connected(_on_coin_collected):
 				coin.coin_collected.connect(_on_coin_collected)
-				print("Connected coin: ", coin.name)
+				
 
 	# Connect finish flag
 	for flag in get_tree().get_nodes_in_group("finish_flag"):
@@ -89,23 +101,21 @@ func load_level(path):
 
 
 func _on_coin_collected():
-
-	# Increase score
 	score += 1
 
 	print("COIN COLLECTED!")
 	print("CURRENT SCORE: ", score)
 
-	# Update score label
 	score_label.text = "Score: " + str(score)
 
-	# Play coin sound safely
-	var coin_sound = get_node_or_null("CoinSound")
-
-	if coin_sound:
+	if coin_sound and coin_sound.stream:
+		
 		coin_sound.play()
+		print("Coin sound playing: ", coin_sound.playing)
+	else:
+		print("ERROR: CoinSound missing or no audio assigned!")
 
-
+	
 func _on_player_game_over():
 
 	var game_over_screen = $HUD/GameOver
